@@ -86,3 +86,9 @@ In order to create an arena as specified in *Leaking Secrets*, the same input de
 
 - "attacker" is the observable alphabet for the controller that will be working with the system. This is a misnomer, but it makes the definition different from other possible inputs.
 - "marked" should have two arrays inside of it, representing the first and second agent's secrets, respectively. The first agent would therefore be looking to identify when the system is in a subset of the second array and vice versa.
+```
+"marked": [
+  ["q1", "q2", "q3"],
+  ["q4", "q5"]
+]
+```
