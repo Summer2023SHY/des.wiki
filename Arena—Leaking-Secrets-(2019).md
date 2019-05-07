@@ -27,4 +27,4 @@ In order to create an arena as specified in *Leaking Secrets*, the default autom
 
 In addition to the regular pieces in the input format for an automaton, there is also a section within states for `v1` and `v2`, which are the two state sets of the arena (states held in either of them are also present in `all`).
 
-Furthermore, the transitions section also has `v1-trans` and `v2-trans` sections for the transitions from states in the two state sets, respectively (transitions held in either of them are also present in `all`).
+Furthermore, the transitions section also has `v1` and `v2` sections for the transitions from states in the two state sets, respectively (transitions held in either of them are also present in `all`).
