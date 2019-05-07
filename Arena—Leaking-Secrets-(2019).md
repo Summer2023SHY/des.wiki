@@ -4,18 +4,20 @@ This page outlines how input and output works specifically for the arena used in
 
 In order to create an arena as specified in *Leaking Secrets*, the default automaton input is necessary [(click here for details)](https://github.com/gzinck/des/wiki/Input-Specification). Note the following:
 
-- "controllable" should be an empty array
-- "observable" should have two arrays inside of it, representing the first and second agent's view, respectively.
+- "controllable" should be an empty array (it will be ignored)
+- "observable" should have three arrays inside of it, representing the controller's, first agent's, and second agent's view, respectively.
 
 ```
 "observable": [
+  ["a", "b", "c", "d"],
   ["a", "b", "c"],
-  ["a", "b"]
+  ["a", "b", "d"]
 ]
 ```
 
 - "attacker" is the observable alphabet for the controller that will be working with the system. This is a misnomer, but it makes the definition different from other possible inputs.
 - "marked" should have two arrays inside of it, representing the first and second agent's secrets, respectively. The first agent would therefore be looking to identify when the system is in a subset of the second array and vice versa.
+
 ```
 "marked": [
   ["q1", "q2", "q3"],
