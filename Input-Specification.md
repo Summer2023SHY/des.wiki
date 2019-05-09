@@ -48,9 +48,7 @@ Note that the states `q1, q2, q3` and events `a, b, c` are placeholders.
     // This is a list of lists, with one entry for each player in the system.
     "observable": [
       ["a", "b", "c"]
-    ],
-
-    "attacker": ["a", "b"]
+    ]
   },
 
   // Thirdly, describe the transitions function delta
