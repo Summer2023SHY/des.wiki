@@ -19,8 +19,11 @@ Note that the states `q1, q2, q3` and events `a, b, c` are placeholders.
     "initial": ["q1"],
 
     // Define which are marked, which is used as a secret state for opacity
-    // problems.
-    "marked": ["q1"],
+    // problems. States are marked with respect to each agent. Assume that
+    // the first list (index 0) is the primary controller, where applicable.
+    "marked": [
+      ["q1", "q2"]
+    ],
 
     // Define which are bad, if any
     "bad": ["q1"]
@@ -34,13 +37,15 @@ Note that the states `q1, q2, q3` and events `a, b, c` are placeholders.
     "all": ["a", "b", "c"],
 
     // Define which are controllable (must be a subset of "all")
-    // This is a list of lists, with one entry for each player in the system
+    // This is a list of lists, with one entry for each player in the system.
+    // Assume that the first list (index 0) is the primary controller, where
+    // applicable.
     "controllable": [
       ["a", "b"]
     ],
 
     // Define which are observable (must be a subset of "all")
-    // This is a list of lists, with one entry for each player in the system
+    // This is a list of lists, with one entry for each player in the system.
     "observable": [
       ["a", "b", "c"]
     ],
