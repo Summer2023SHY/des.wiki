@@ -34,21 +34,21 @@ In order to create an arena as specified in *Leaking Secrets*, the default autom
 		"all": ["q1", "q2", "q3", "q4"],
 		"initial": ["q1"],
 		"marked": [
-		    [],
-		    ["q2"],
-		    ["q3", "q4"]
+			[],
+			["q2"],
+			["q3", "q4"]
 		],
 		"bad": []
 	},
 	"events": {
 		"all": ["a", "b"],
 		"controllable": [
-		    ["a", "b"],
+			["a", "b"],
 			["a"],
 			["b"]
 		],
 		"observable": [
-		    ["a", "b"],
+			["a", "b"],
 			["a"],
 			["b"]
 		],
@@ -58,7 +58,7 @@ In order to create an arena as specified in *Leaking Secrets*, the default autom
 		"all": {
 			"q1->a": ["q2"],
 			"q1->b": ["q3"],
-            "q3->a": ["q4"]
+                        "q3->a": ["q4"]
 		},
 		"bad": {}
 	}
