@@ -51,8 +51,7 @@ In order to create an arena as specified in *Leaking Secrets*, the default autom
 			["a", "b"],
 			["a"],
 			["b"]
-		],
-		"attacker": ["a"]
+		]
 	},
 	"transitions": {
 		"all": {
