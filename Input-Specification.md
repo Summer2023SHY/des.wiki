@@ -70,3 +70,41 @@ Note that the states `q1, q2, q3` and events `a, b, c` are placeholders.
 
 Note that the above **must be valid JSON** for the code to run properly. If you
 want to verify your JSON, try using https://jsonlint.com/.
+
+## Example Input
+
+```
+{
+	"states": {
+		"all": ["q1", "q2", "q3", "q4"],
+		"initial": ["q1"],
+		"marked": [
+			[],
+			["q2"],
+			["q3", "q4"]
+		],
+		"bad": []
+	},
+	"events": {
+		"all": ["a", "b"],
+		"controllable": [
+			["a", "b"],
+			["a"],
+			["b"]
+		],
+		"observable": [
+			["a", "b"],
+			["a"],
+			["b"]
+		]
+	},
+	"transitions": {
+		"all": {
+			"q1->a": ["q2"],
+			"q1->b": ["q3"],
+                        "q3->a": ["q4"]
+		},
+		"bad": {}
+	}
+}
+```
