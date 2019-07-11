@@ -6,11 +6,11 @@ The DESwiz command-line interface is designed to easily import JSON files of fin
 
 - **Open** an automaton already saved as a JSON file.
 - **List** all automata already read into the program.
-- Perform **operations** on automata already opened.
+- **Perform operations** on automata already opened.
 - **Save** automata which have been created.
 - **Close** automata no longer needed.
 - **Visualize** automata opened in the program.
-- Change **settings**, including visualization settings. Note that these options are typically only used if automata become too unwieldy to save in the default PDF format every time an automaton is generated.
+- **Change settings**, including visualization settings.
 
 Most time spent in the application is done in the operations section.
 
@@ -20,10 +20,10 @@ By default, the result of any operation is visualized after it is computed and g
 
 Any operations that require an observable alphabet to perform the operation, such as performing the determinization with respect to an attacker's alphabet, requests the alphabet's index from the user. The 0th index is the global controller's observable alphabet and remaining are the individual agents' observable alphabets, as specified in the input JSON file provided by the user.
 
-- **Determinization**: This operation takes in a single automaton which will be determinized. It also takes the index of the observer's alphabet to determinize with. The resulting automaton has the same language as the original, projected onto the alphabet selected, and it is deterministic.
+- **Determinization**: This operation takes in a single automaton which will be determinized. It also takes the index of the observer's alphabet to determinize with. That is, any event not in the observer's alphabet is treated as a silent transition. The resulting automaton has the same language as the original, projected onto the alphabet selected, and it is deterministic.
 - **Check current state opacity**: This operation checks if a single automaton is current state opaque with respect to an observable alphabet. It does this by determinizing the system with respect to the alphabet and checking if any states are a subset of the marked states with respect to another agent. That is, opacity might hold if there are states that are a subset of the observer's secret state set (if we chose alphabet index 0, then this is the index 0 marked state set). However, it will not hold if there is a state that is a subset of any other agent's secret state set (such as the index 1 or 2 marked state set).
     - *Note that marked states are assumed to indicate secret states, not final states, with this operation, as with all other operations in this program.*
-- **Union**: This is an operation sometimes called the synchronous product or parallel composition of at least two automata. The result synchronizes on pairwise shared events between input automata, but allows private transitions which are not shared with other input automata.
+- **Union**: This is an operation sometimes called the synchronous product or parallel composition of at least two automata. The result synchronizes on pairwise shared events between input automata and interleaves private transitions which are not shared.
 - **Product**: Also called the intersection, this operations composes a system from at least two automata. It synchronizes on shared events; an event is only permitted if it is allowed in all input automata. Private events are always disabled.
 - **Accessible**: This operation prunes off all states which are not accessible from the initial state. That is, it parses through the input automaton and keeps only portions which have a string originating from the initial state.
 - **Coaccessible**: This operation creates an automaton which only retains states that ultimately lead to a marked state. The accessible operation is implicitly called in a call to this operation to avoid having a large number of inaccessible states. This is useful for building leakage automata.
