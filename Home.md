@@ -22,7 +22,7 @@ Any operations that require an observable alphabet to perform the operation, suc
 
 - **Determinization**: This operation takes in a single automaton which will be determinized. It also takes the index of the observer's alphabet to determinize with. That is, any event not in the observer's alphabet is treated as a silent transition. The resulting automaton has the same language as the original, projected onto the alphabet selected, and it is deterministic.
 - **Check current state opacity**: This operation checks if a single automaton is current state opaque with respect to an observable alphabet. It does this by determinizing the system with respect to the alphabet and checking if any states are a subset of the marked states with respect to another agent. That is, opacity might hold if there are states that are a subset of the observer's secret state set (if we chose alphabet index 0, then this is the index 0 marked state set). However, it will not hold if there is a state that is a subset of any other agent's secret state set (such as the index 1 or 2 marked state set).
-    - *Note that marked states are assumed to indicate secret states, not final states, with this operation, as with all other operations in this program.*
+  - *Note that marked states are assumed to indicate secret states, not final states, with this operation, as with all other operations in this program.*
 - **Union**: This is an operation sometimes called the synchronous product or parallel composition of at least two automata. The result synchronizes on pairwise shared events between input automata and interleaves private transitions which are not shared.
 - **Product**: Also called the intersection, this operations composes a system from at least two automata. It synchronizes on shared events; an event is only permitted if it is allowed in all input automata. Private events are always disabled.
 - **Accessible**: This operation prunes off all states which are not accessible from the initial state. That is, it parses through the input automaton and keeps only portions which have a string originating from the initial state.
@@ -34,10 +34,10 @@ Any operations that require an observable alphabet to perform the operation, suc
 These operations are implementations of algorithms in *Leaking Secrets*.
 
 - **Build arena**: This creates a game-theory style arena as specified in the paper. There are two types of states. The first is a state where the system controller can make a control decision, with edges representing valid control decisions which are possible. The second is a state where the system performs one of the allowed actions (these states are augmented with the control decision taken as a part of the state). States in the system are tuples including:
-    - The current state of the system
-    - The current state estimate of the global controller
-    - The current state estimate of *each agent*
-    - The control decision taken (if it is a type-2 state, described above)
+  - The current state of the system
+  - The current state estimate of the global controller
+  - The current state estimate of *each agent*
+  - The control decision taken (if it is a type-2 state, described above)
 - **Build attractor**: This marks more states as bad by declaring type-1 states as bad if all control actions lead to a bad state and type-2 states as bad if they have a transition to a bad state.
 - **Build pruned arena**: This gets the arena with the supremal controllable sublanguage that avoids all bad states. That is, any transition going to a bad state is disabled.
-    - *This assumes that the arena's attractor is being used! You should not directly give an arena to this algorithm, as it will not give the correct result. The attractor must be built beforehand.*
+  - *This assumes that the arena's attractor is being used! You should not directly give an arena to this algorithm, as it will not give the correct result. The attractor must be built beforehand.*

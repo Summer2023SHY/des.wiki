@@ -2,65 +2,65 @@ This page outlines how input and output works specifically for the arena used in
 
 # Input Specification
 
-In order to create an arena as specified in *Leaking Secrets*, the default automaton input is necessary [(click here for details)](https://github.com/gzinck/des/wiki/Input-Specification). Note the following:
+In order to create an arena as specified in *Leaking Secrets*, the default automaton input is necessary [(click here for details)](Input-Specification.md). Note the following:
 
 - "controllable" should be a list of three empty lists (it will be ignored for the output, because ultimately, the controller can choose a control policy which is any subset of the events)
 - "observable" should have three arrays inside of it, representing the controller's, first agent's, and second agent's view, respectively. The controller's view must be a superset of the agents' views.
 
-```
+```json
 "observable": [
-  ["a", "b", "c", "d"],
-  ["a", "b", "c"],
-  ["a", "b", "d"]
+    ["a", "b", "c", "d"],
+    ["a", "b", "c"],
+    ["a", "b", "d"]
 ]
 ```
 
 - "attacker" is the observable alphabet for the controller that will be working with the system. This is a misnomer, but it makes the definition different from other possible inputs.
 - "marked" should have three arrays inside of it, representing the controller's, first, and second agent's secrets, respectively. The controller has no secret in this paper, so this should be an empty list. Note that the first agent would be looking to identify when the system is in a subset of the final array and the second agent would be looking to identify when the system is in a subset of the second array.
 
-```
+```json
 "marked": [
-  [],
-  ["q1", "q2", "q3"],
-  ["q4", "q5"]
+    [],
+    ["q1", "q2", "q3"],
+    ["q4", "q5"]
 ]
 ```
 
 ## Example Input
 
-```
+```json
 {
-	"states": {
-		"all": ["q1", "q2", "q3", "q4"],
-		"initial": ["q1"],
-		"marked": [
-			[],
-			["q2"],
-			["q3", "q4"]
-		],
-		"bad": []
-	},
-	"events": {
-		"all": ["a", "b"],
-		"controllable": [
-			["a", "b"],
-			["a"],
-			["b"]
-		],
-		"observable": [
-			["a", "b"],
-			["a"],
-			["b"]
-		]
-	},
-	"transitions": {
-		"all": {
-			"q1->a": ["q2"],
-			"q1->b": ["q3"],
-                        "q3->a": ["q4"]
-		},
-		"bad": {}
-	}
+    "states": {
+        "all": ["q1", "q2", "q3", "q4"],
+        "initial": ["q1"],
+        "marked": [
+            [],
+            ["q2"],
+            ["q3", "q4"]
+        ],
+        "bad": []
+    },
+    "events": {
+        "all": ["a", "b"],
+        "controllable": [
+            ["a", "b"],
+            ["a"],
+            ["b"]
+        ],
+        "observable": [
+            ["a", "b"],
+            ["a"],
+            ["b"]
+        ]
+    },
+    "transitions": {
+        "all": {
+            "q1->a": ["q2"],
+            "q1->b": ["q3"],
+            "q3->a": ["q4"]
+        },
+        "bad": {}
+    }
 }
 ```
 
@@ -74,32 +74,32 @@ All bad states will be in the list `bad`.
 
 ## Example Output
 
-```
+```json
 {
-	"states": {
-		"all": [],
-		"v1": [],
-		"v2": [],
-		"initial": [],
-		"marked": [
-		    []
-		],
-		"bad": []
-	},
-	"events": {
-		"all": [],
-		"controllable": [
-		    []
-		],
-		"observable": [
-		    []
-		]
-	},
-	"transitions": {
-		"all": {},
-		"v1": {},
-		"v2": {},
-		"bad": {}
-	}
+    "states": {
+        "all": [],
+        "v1": [],
+        "v2": [],
+        "initial": [],
+        "marked": [
+            []
+        ],
+        "bad": []
+    },
+    "events": {
+        "all": [],
+        "controllable": [
+            []
+        ],
+        "observable": [
+            []
+        ]
+    },
+    "transitions": {
+        "all": {},
+        "v1": {},
+        "v2": {},
+        "bad": {}
+    }
 }
 ```
