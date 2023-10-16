@@ -2,7 +2,7 @@ This page outlines how input and output works specifically for the arena used in
 
 # Input Specification
 
-In order to create an arena as specified in *Leaking Secrets*, the default automaton input is necessary [(click here for details)](Input-Specification.md). Note the following:
+In order to create an arena as specified in *Leaking Secrets*, the default automaton input is necessary [(click here for details)](./Input-Specification). Note the following:
 
 - "controllable" should be a list of three empty lists (it will be ignored for the output, because ultimately, the controller can choose a control policy which is any subset of the events)
 - "observable" should have three arrays inside of it, representing the controller's, first agent's, and second agent's view, respectively. The controller's view must be a superset of the agents' views.
